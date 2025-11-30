@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta viewport="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <style>
+        body{
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .tables{
+            background-color: black;
+            box-shadow: 0 0 20px rgb(192, 75, 114), 0 0 40px pink;
+        }
+
+        #result{
+            padding: 25px;
+            width: 80%;
+            font-size: 20px;
+        }
+
+        #result:disabled{
+            background-color: white;
+            color: black;
+        }
+
+        #btn{
+            background-color: white;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        button{
+            background-color: blueviolet;
+            padding: 20px;
+            height: 50px;
+            width: 70px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        #eq1{
+            background-color: cornsilk;
+        }
+
+        button:active{
+            background-color: aliceblue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <table border="2" cellspacing="10px" cellpadding="10px" class="tables">
+        <tr>
+            <td colspan="3">
+                <input type="text" class="display" id="result" disabled>
+            </td>
+            <td id="btn" onclick="clearScreen()">AC</td>
+        </tr>
+
+        <tr>
+            <td><button onclick="display('1')">1</button></td>
+            <td><button onclick="display('2')">2</button></td>
+            <td><button onclick="display('3')">3</button></td>
+            <td><button onclick="display('+')">+</button></td>
+        </tr>
+
+        <tr>
+            <td><button onclick="display('4')">4</button></td>
+            <td><button onclick="display('5')">5</button></td>
+            <td><button onclick="display('6')">6</button></td>
+            <td><button onclick="display('-')">-</button></td>
+        </tr>
+
+        <tr>
+            <td><button onclick="display('7')">7</button></td>
+            <td><button onclick="display('8')">8</button></td>
+            <td><button onclick="display('9')">9</button></td>
+            <td><button onclick="display('*')">*</button></td>
+        </tr>
+
+        <tr>
+            <td><button onclick="display('.')">.</button></td>
+            <td><button onclick="display('0')">0</button></td>
+            <td><button id="eq1" onclick="calculate()">=</button></td>
+            <td><button onclick="display('/')">/</button></td>
+        </tr>
+    </table>
+
+    <script>
+        function display(val){
+            document.getElementById("result").value += val;
+        }
+
+        function clearScreen(){
+            document.getElementById("result").value = "";
+        }
+
+        function calculate(){
+            var x = document.getElementById("result").value;
+            if(x){
+                document.getElementById("result").value = eval(x);
+            }
+        }
+    </script>
+
+</body>
+</html>
